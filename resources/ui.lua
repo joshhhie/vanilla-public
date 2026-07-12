@@ -359,7 +359,7 @@ function library:KeySystem(title, description, settings, callback)
     local btn_w = 182
     local btn_h = 26
     local text_w = 186
-    local content_offset = header_h + pad
+    local y = pad
 
     key_locked = true
 
@@ -369,7 +369,7 @@ function library:KeySystem(title, description, settings, callback)
     UiWindow.BackgroundColor3 = g.bar_edge
     UiWindow.BorderColor3 = g.bar_edge
     UiWindow.Position = UDim2.new(0, 20, 0, 20)
-    UiWindow.Size = UDim2.new(0, 207, 0, 33)
+    UiWindow.Size = UDim2.new(0, 207, 0, header_h)
     UiWindow.ZIndex = 4 + zindex
     UiWindow.Active = true
     Dragify(UiWindow)
@@ -379,7 +379,7 @@ function library:KeySystem(title, description, settings, callback)
     Header.Parent = UiWindow
     Header.BackgroundColor3 = g.bar
     Header.BorderColor3 = g.bar
-    Header.Position = UDim2.new(0, 0, -0.0202544238, 0)
+    Header.Position = UDim2.new(0, 0, 0, 0)
     Header.Size = UDim2.new(0, 207, 0, header_h)
     Header.ZIndex = 5 + zindex
 
@@ -388,8 +388,8 @@ function library:KeySystem(title, description, settings, callback)
     HeaderText.Parent = Header
     HeaderText.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
     HeaderText.BackgroundTransparency = 1.000
-    HeaderText.Position = UDim2.new(0, 0, -0.0020698905, 0)
-    HeaderText.Size = UDim2.new(0, 206, 0, 33)
+    HeaderText.Position = UDim2.new(0, 0, 0, 0)
+    HeaderText.Size = UDim2.new(0, 185, 0, header_h)
     HeaderText.ZIndex = 6 + zindex
     HeaderText.Font = Enum.Font.SourceSans
     HeaderText.Text = title
@@ -411,11 +411,11 @@ function library:KeySystem(title, description, settings, callback)
     Minimise.TextSize = 20.000
 
     Window.Name = "Window"
-    Window.Parent = Header
+    Window.Parent = UiWindow
     Window.BackgroundColor3 = g.base
     Window.BorderColor3 = g.base
-    Window.Position = UDim2.new(0, 0, 0, 0)
-    Window.Size = UDim2.new(0, 207, 0, 33)
+    Window.Position = UDim2.new(0, 0, 0, header_h)
+    Window.Size = UDim2.new(0, 207, 0, pad)
     Window.ZIndex = 1 + zindex
     Window.ClipsDescendants = true
 
@@ -423,7 +423,7 @@ function library:KeySystem(title, description, settings, callback)
         local logo_box = Instance.new("Frame")
         logo_box.Name = "LogoBox"
         logo_box.Parent = Window
-        logo_box.Position = UDim2.new(0, pad, 0, content_offset)
+        logo_box.Position = UDim2.new(0, pad, 0, y)
         logo_box.Size = UDim2.new(0, btn_w, 0, btn_w)
         logo_box.ClipsDescendants = true
         logo_box.ZIndex = 2 + zindex
@@ -447,7 +447,7 @@ function library:KeySystem(title, description, settings, callback)
         if resolved then
             logo.Image = resolved
         end
-        content_offset = content_offset + btn_w + pad
+        y = y + btn_w + pad
     end
 
     local desc_h = measure_text(description, text_w, 16)
@@ -455,8 +455,8 @@ function library:KeySystem(title, description, settings, callback)
     desc_label.Name = "Label"
     desc_label.Parent = Window
     desc_label.BackgroundTransparency = 1
-    desc_label.BorderColor3 = g.deep
-    desc_label.Position = UDim2.new(0, 10, 0, content_offset)
+    desc_label.BorderSizePixel = 0
+    desc_label.Position = UDim2.new(0, 10, 0, y)
     desc_label.Size = UDim2.new(0, text_w, 0, desc_h)
     desc_label.Font = Enum.Font.SourceSans
     desc_label.Text = description
@@ -466,14 +466,14 @@ function library:KeySystem(title, description, settings, callback)
     desc_label.TextXAlignment = Enum.TextXAlignment.Left
     desc_label.TextYAlignment = Enum.TextYAlignment.Top
     desc_label.ZIndex = 2 + zindex
-    content_offset = content_offset + desc_h + pad
+    y = y + desc_h + pad
 
     local input = Instance.new("TextBox")
     input.Name = "KeyInput"
     input.Parent = Window
     input.BackgroundColor3 = g.lift
     input.BorderColor3 = g.mid
-    input.Position = UDim2.new(0, pad, 0, content_offset)
+    input.Position = UDim2.new(0, pad, 0, y)
     input.Size = UDim2.new(0, btn_w, 0, btn_h)
     input.Font = Enum.Font.SourceSans
     input.PlaceholderColor3 = g.mute
@@ -482,14 +482,14 @@ function library:KeySystem(title, description, settings, callback)
     input.TextColor3 = g.text
     input.TextSize = 16.000
     input.ZIndex = 2 + zindex
-    content_offset = content_offset + btn_h + pad
+    y = y + btn_h + pad
 
     local get_btn = Instance.new("TextButton")
     get_btn.Name = "GetKey"
     get_btn.Parent = Window
     get_btn.BackgroundColor3 = g.raise
     get_btn.BorderColor3 = g.line
-    get_btn.Position = UDim2.new(0, pad, 0, content_offset)
+    get_btn.Position = UDim2.new(0, pad, 0, y)
     get_btn.Size = UDim2.new(0, btn_w, 0, btn_h)
     get_btn.Font = Enum.Font.SourceSans
     get_btn.Text = get_label
@@ -497,14 +497,14 @@ function library:KeySystem(title, description, settings, callback)
     get_btn.TextSize = 16.000
     get_btn.TextWrapped = true
     get_btn.ZIndex = 2 + zindex
-    content_offset = content_offset + btn_h + pad
+    y = y + btn_h + pad
 
     local submit_btn = Instance.new("TextButton")
     submit_btn.Name = "SubmitKey"
     submit_btn.Parent = Window
     submit_btn.BackgroundColor3 = g.raise
     submit_btn.BorderColor3 = g.line
-    submit_btn.Position = UDim2.new(0, pad, 0, content_offset)
+    submit_btn.Position = UDim2.new(0, pad, 0, y)
     submit_btn.Size = UDim2.new(0, btn_w, 0, btn_h)
     submit_btn.Font = Enum.Font.SourceSans
     submit_btn.Text = submit_label
@@ -512,8 +512,10 @@ function library:KeySystem(title, description, settings, callback)
     submit_btn.TextSize = 16.000
     submit_btn.TextWrapped = true
     submit_btn.ZIndex = 2 + zindex
+    y = y + btn_h + pad
 
-    Window.Size = UDim2.new(0, 207, 0, content_offset + btn_h + pad)
+    Window.Size = UDim2.new(0, 207, 0, y)
+    UiWindow.Size = UDim2.new(0, 207, 0, header_h + y)
 
     local get_default = get_label
     get_btn.MouseButton1Down:Connect(function()
@@ -562,8 +564,10 @@ function library:KeySystem(title, description, settings, callback)
         Window.Visible = not Window.Visible
         if Window.Visible then
             Minimise.Text = "_"
+            UiWindow.Size = UDim2.new(0, 207, 0, header_h + y)
         else
             Minimise.Text = "+"
+            UiWindow.Size = UDim2.new(0, 207, 0, header_h)
         end
     end)
 
