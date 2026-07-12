@@ -354,10 +354,12 @@ function library:KeySystem(title, description, settings, callback)
         logo_border = settings.logo_border
     end
     local zindex = 1000
-    local content_offset = 10
+    local pad = 12
+    local header_h = 26
     local btn_w = 182
+    local btn_h = 26
     local text_w = 186
-    local row = 32
+    local content_offset = header_h + pad
 
     key_locked = true
 
@@ -378,7 +380,7 @@ function library:KeySystem(title, description, settings, callback)
     Header.BackgroundColor3 = g.bar
     Header.BorderColor3 = g.bar
     Header.Position = UDim2.new(0, 0, -0.0202544238, 0)
-    Header.Size = UDim2.new(0, 207, 0, 26)
+    Header.Size = UDim2.new(0, 207, 0, header_h)
     Header.ZIndex = 5 + zindex
 
     local HeaderText = Instance.new("TextLabel")
@@ -418,11 +420,10 @@ function library:KeySystem(title, description, settings, callback)
     Window.ClipsDescendants = true
 
     if logo_link and logo_link ~= "" then
-        content_offset = content_offset + row
         local logo_box = Instance.new("Frame")
         logo_box.Name = "LogoBox"
         logo_box.Parent = Window
-        logo_box.Position = UDim2.new(0, 12, 0, content_offset)
+        logo_box.Position = UDim2.new(0, pad, 0, content_offset)
         logo_box.Size = UDim2.new(0, btn_w, 0, btn_w)
         logo_box.ClipsDescendants = true
         logo_box.ZIndex = 2 + zindex
@@ -446,9 +447,7 @@ function library:KeySystem(title, description, settings, callback)
         if resolved then
             logo.Image = resolved
         end
-        content_offset = content_offset + btn_w + 6
-    else
-        content_offset = content_offset + row
+        content_offset = content_offset + btn_w + pad
     end
 
     local desc_h = measure_text(description, text_w, 16)
@@ -467,15 +466,15 @@ function library:KeySystem(title, description, settings, callback)
     desc_label.TextXAlignment = Enum.TextXAlignment.Left
     desc_label.TextYAlignment = Enum.TextYAlignment.Top
     desc_label.ZIndex = 2 + zindex
-    content_offset = content_offset + desc_h + 6
+    content_offset = content_offset + desc_h + pad
 
     local input = Instance.new("TextBox")
     input.Name = "KeyInput"
     input.Parent = Window
     input.BackgroundColor3 = g.lift
     input.BorderColor3 = g.mid
-    input.Position = UDim2.new(0, 12, 0, content_offset)
-    input.Size = UDim2.new(0, btn_w, 0, 26)
+    input.Position = UDim2.new(0, pad, 0, content_offset)
+    input.Size = UDim2.new(0, btn_w, 0, btn_h)
     input.Font = Enum.Font.SourceSans
     input.PlaceholderColor3 = g.mute
     input.PlaceholderText = "..."
@@ -483,39 +482,38 @@ function library:KeySystem(title, description, settings, callback)
     input.TextColor3 = g.text
     input.TextSize = 16.000
     input.ZIndex = 2 + zindex
-    content_offset = content_offset + row
+    content_offset = content_offset + btn_h + pad
 
     local get_btn = Instance.new("TextButton")
     get_btn.Name = "GetKey"
     get_btn.Parent = Window
     get_btn.BackgroundColor3 = g.raise
     get_btn.BorderColor3 = g.line
-    get_btn.Position = UDim2.new(0, 12, 0, content_offset)
-    get_btn.Size = UDim2.new(0, btn_w, 0, 26)
+    get_btn.Position = UDim2.new(0, pad, 0, content_offset)
+    get_btn.Size = UDim2.new(0, btn_w, 0, btn_h)
     get_btn.Font = Enum.Font.SourceSans
     get_btn.Text = get_label
     get_btn.TextColor3 = g.text
     get_btn.TextSize = 16.000
     get_btn.TextWrapped = true
     get_btn.ZIndex = 2 + zindex
-    content_offset = content_offset + row
+    content_offset = content_offset + btn_h + pad
 
     local submit_btn = Instance.new("TextButton")
     submit_btn.Name = "SubmitKey"
     submit_btn.Parent = Window
     submit_btn.BackgroundColor3 = g.raise
     submit_btn.BorderColor3 = g.line
-    submit_btn.Position = UDim2.new(0, 12, 0, content_offset)
-    submit_btn.Size = UDim2.new(0, btn_w, 0, 26)
+    submit_btn.Position = UDim2.new(0, pad, 0, content_offset)
+    submit_btn.Size = UDim2.new(0, btn_w, 0, btn_h)
     submit_btn.Font = Enum.Font.SourceSans
     submit_btn.Text = submit_label
     submit_btn.TextColor3 = g.text
     submit_btn.TextSize = 16.000
     submit_btn.TextWrapped = true
     submit_btn.ZIndex = 2 + zindex
-    content_offset = content_offset + row
 
-    Window.Size = UDim2.new(0, 207, 0, content_offset + 20)
+    Window.Size = UDim2.new(0, 207, 0, content_offset + btn_h + pad)
 
     local get_default = get_label
     get_btn.MouseButton1Down:Connect(function()
